@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>by OTTOBELLI — Made-to-Measure</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f8f7f5;
+  --light: #f2f0ec;
+  --border: #e0ddd8;
+  --border-dark: #c8c4bc;
+  --text: #1a1a18;
+  --text-mid: #4a4a44;
+  --text-light: #8a8880;
+  --black: #0f0f0d;
+  --gold: #b8974a;
+  --gold-light: #d4b06a;
+  --gold-bg: #faf6ee;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ── ANNOUNCEMENT BAR ── */
+.announcement {
+  background: var(--black); color: var(--white);
+  text-align: center; padding: 10px;
+  font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 500;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+.nav-top {
+  display: flex; align-items: center;
+  padding: 0 48px; height: 80px;
+  justify-content: space-between;
+}
+.nav-logo img { height: 42px; object-fit: contain; cursor: pointer; }
+.nav-center { display: flex; gap: 36px; align-items: center; }
+.nav-center a {
+  font-size: 0.75em; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-mid); transition: color 0.2s; position: relative;
+}
+.nav-center a:hover { color: var(--text); }
+.nav-dropdown { position: relative; }
+.nav-dropdown > a::after { content: ' ▾'; font-size: 0.8em; }
+.nav-dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--white); border: 1px solid var(--border);
+  min-width: 180px; padding: 8px 0; z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.nav-dropdown:hover .nav-dropdown-menu { display: block; }
+.nav-dropdown-menu a {
+  display: block; padding: 10px 20px;
+  font-size: 0.73em; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-mid); transition: all 0.15s;
+}
+.nav-dropdown-menu a:hover { background: var(--off-white); color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-icon-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 0.75em; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-mid); display: flex; align-items: center; gap: 6px;
+  font-family: 'Jost', sans-serif; transition: color 0.2s;
+}
+.nav-icon-btn:hover { color: var(--text); }
+.cart-badge {
+  background: var(--text); color: var(--white);
+  width: 18px; height: 18px; border-radius: 50%;
+  font-size: 0.7em; display: flex; align-items: center; justify-content: center;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative; min-height: 90vh;
+  display: flex; align-items: center;
+  overflow: hidden; background: var(--off-white);
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  opacity: 0.92;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(248,247,245,0.9) 0%, rgba(248,247,245,0.55) 55%, transparent 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 80px; max-width: 600px;
+}
+.hero-tag {
+  font-size: 0.68em; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-size: clamp(3.2em, 6vw, 5.5em);
+  font-weight: 300; line-height: 1.05;
+  color: var(--black); margin-bottom: 24px; font-style: italic;
+}
+.hero h1 strong { font-style: normal; font-weight: 500; }
+.hero p {
+  font-size: 1em; line-height: 1.7; color: var(--text-mid);
+  font-weight: 300; margin-bottom: 40px; max-width: 440px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-black {
+  padding: 14px 36px; background: var(--black); color: var(--white);
+  font-family: 'Jost', sans-serif; font-size: 0.75em; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-black:hover { background: var(--text-mid); }
+.btn-border {
+  padding: 14px 36px; background: transparent; color: var(--black);
+  font-family: 'Jost', sans-serif; font-size: 0.75em; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  border: 1px solid var(--text); cursor: pointer; transition: all 0.2s;
+}
+.btn-border:hover { background: var(--black); color: var(--white); }
+
+/* ── MARQUEE ── */
+.marquee-bar {
+  background: var(--off-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 14px 0; overflow: hidden;
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 25s linear infinite; gap: 0; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-item {
+  font-size: 0.68em; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-light); padding: 0 40px; white-space: nowrap;
+  border-right: 1px solid var(--border);
+}
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-size: 0.65em; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+.section-title { font-size: clamp(2em, 4vw, 3em); font-weight: 300; font-style: italic; }
+.section-title strong { font-style: normal; font-weight: 500; }
+
+/* ── SHOP PAGE ── */
+#page-home { display: block; }
+#page-shop, #page-account { display: none; }
+
+.shop-header {
+  padding: 60px 80px 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.shop-header h1 { font-size: clamp(2.2em, 4vw, 3.5em); font-weight: 300; font-style: italic; }
+.shop-header p { font-size: 0.85em; color: var(--text-light); margin-top: 8px; font-weight: 300; }
+
+.shop-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 80px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  padding: 7px 18px; border: 1px solid var(--border);
+  font-family: 'Jost', sans-serif; font-size: 0.7em; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-mid); background: none; cursor: pointer; transition: all 0.2s;
+}
+.pill:hover, .pill.active { border-color: var(--text); color: var(--text); background: var(--text); color: var(--white); }
+.item-count { font-size: 0.75em; color: var(--text-light); font-weight: 300; }
+
+/* ── PRODUCT GRID ── */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px; background: var(--border);
+  border-top: 1px solid var(--border);
+}
+.product-card {
+  background: var(--white); cursor: pointer;
+  transition: all 0.2s;
+}
+.product-card:hover { background: var(--off-white); }
+.product-img-wrap {
+  position: relative; overflow: hidden;
+  background: var(--off-white);
+  aspect-ratio: 3/4;
+}
+.product-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.03); }
+.product-tag {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--black); color: var(--white);
+  font-size: 0.6em; letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 10px; font-weight: 500;
+}
+.product-info { padding: 18px 20px 22px; }
+.product-name {
+  font-size: 0.72em; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text); margin-bottom: 6px;
+}
+.product-detail { font-size: 0.8em; color: var(--text-light); font-weight: 300; margin-bottom: 12px; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1em; color: var(--text); }
+.btn-customize {
+  padding: 8px 18px; background: none;
+  border: 1px solid var(--border); color: var(--text-mid);
+  font-family: 'Jost', sans-serif; font-size: 0.65em;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+}
+.btn-customize:hover { border-color: var(--text); color: var(--text); background: var(--text); color: var(--white); }
+
+/* ── HOME CATEGORIES ── */
+.home-cats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: var(--border); margin: 0;
+}
+.cat-tile {
+  position: relative; overflow: hidden; cursor: pointer;
+  aspect-ratio: 2/3; background: var(--off-white);
+}
+.cat-tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease; filter: brightness(0.88);
+}
+.cat-tile:hover img { transform: scale(1.04); filter: brightness(0.95); }
+.cat-tile-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 32px 28px;
+  background: linear-gradient(0deg, rgba(15,15,13,0.6) 0%, transparent 50%);
+}
+.cat-tile-label { font-size: 0.6em; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.cat-tile-name { font-family: 'Cormorant Garamond', serif; font-size: 2em; font-weight: 300; color: white; margin-bottom: 10px; font-style: italic; }
+.cat-tile-link {
+  font-size: 0.65em; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 8px;
+  transition: color 0.2s;
+}
+.cat-tile-link::after { content: '→'; transition: transform 0.2s; }
+.cat-tile:hover .cat-tile-link { color: white; }
+.cat-tile:hover .cat-tile-link::after { transform: translateX(4px); }
+
+/* ── FEATURE SECTION ── */
+.features-strip {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.feature-item {
+  padding: 48px 40px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.feature-item:last-child { border-right: none; }
+.feature-icon { font-size: 1.4em; color: var(--gold); margin-bottom: 14px; }
+.feature-item h3 { font-size: 1.1em; font-weight: 400; margin-bottom: 8px; }
+.feature-item p { font-size: 0.82em; color: var(--text-light); font-weight: 300; line-height: 1.7; }
+
+/* ── TESTIMONIAL ── */
+.testimonial-section {
+  padding: 100px 80px; text-align: center;
+  background: var(--off-white);
+}
+.testimonial-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6em, 3vw, 2.4em);
+  font-style: italic; font-weight: 300;
+  line-height: 1.5; color: var(--text);
+  max-width: 700px; margin: 0 auto 20px;
+}
+.testimonial-author { font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); }
+
+/* ── CUSTOMIZER MODAL ── */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(15,15,13,0.6);
+  align-items: flex-end; justify-content: center;
+}
+.overlay.open { display: flex; }
+@media (min-width: 700px) { .overlay { align-items: center; } }
+
+.customizer {
+  background: var(--white); width: 100%; max-width: 860px;
+  max-height: 92vh; display: flex; flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.cust-header {
+  padding: 24px 32px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-shrink: 0;
+}
+.cust-header-left h2 { font-size: 1.5em; font-weight: 400; font-style: italic; }
+.cust-header-left p { font-size: 0.78em; color: var(--text-light); margin-top: 2px; }
+.close-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.2em; color: var(--text-light); padding: 2px; transition: color 0.2s;
+}
+.close-btn:hover { color: var(--text); }
+
+/* Step tabs */
+.step-tabs {
+  display: flex; border-bottom: 1px solid var(--border);
+  overflow-x: auto; flex-shrink: 0; scrollbar-width: none;
+}
+.step-tabs::-webkit-scrollbar { display: none; }
+.step-tab {
+  padding: 14px 22px; display: flex; align-items: center; gap: 9px;
+  font-size: 0.68em; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-light); border-bottom: 2px solid transparent;
+  white-space: nowrap; flex-shrink: 0; cursor: default; transition: all 0.2s;
+}
+.step-tab.active { color: var(--text); border-bottom-color: var(--black); }
+.step-tab.done { color: var(--gold); }
+.step-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--border); color: var(--text-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85em; font-weight: 600; flex-shrink: 0;
+}
+.step-tab.active .step-num { background: var(--black); color: var(--white); }
+.step-tab.done .step-num { background: var(--gold); color: var(--white); font-size: 0.7em; }
+
+.cust-body { flex: 1; overflow-y: auto; padding: 32px; }
+.step-pane { display: none; }
+.step-pane.active { display: block; }
+.step-pane h3 { font-size: 1.3em; font-weight: 400; font-style: italic; margin-bottom: 6px; }
+.step-pane > p { font-size: 0.82em; color: var(--text-light); margin-bottom: 24px; font-weight: 300; }
+
+/* Option grids */
+.opt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.opt-card {
+  border: 1.5px solid var(--border); cursor: pointer;
+  transition: all 0.2s; background: var(--white);
+  position: relative; overflow: hidden;
+}
+.opt-card:hover { border-color: var(--border-dark); }
+.opt-card.sel { border-color: var(--black); }
+.opt-card.sel::after {
+  content: '✓'; position: absolute; top: 8px; right: 8px;
+  background: var(--black); color: var(--white);
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65em; font-weight: 700;
+}
+.opt-img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.opt-swatch { width: 100%; height: 80px; }
+.opt-label {
+  padding: 9px 12px; border-top: 1px solid var(--border);
+  font-size: 0.72em; font-weight: 500; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--text);
+}
+.opt-sub { font-size: 0.85em; color: var(--text-light); font-weight: 300; margin-top: 1px; text-transform: none; letter-spacing: 0; }
+
+/* List options */
+.opt-list { display: flex; flex-direction: column; gap: 10px; }
+.opt-row {
+  display: flex; align-items: center; gap: 18px;
+  border: 1.5px solid var(--border); padding: 16px 20px;
+  cursor: pointer; transition: all 0.2s;
+}
+.opt-row:hover { border-color: var(--border-dark); }
+.opt-row.sel { border-color: var(--black); }
+.opt-row img { width: 64px; height: 80px; object-fit: cover; flex-shrink: 0; background: var(--off-white); }
+.opt-row-body h4 { font-size: 0.88em; font-weight: 500; margin-bottom: 4px; }
+.opt-row-body p { font-size: 0.78em; color: var(--text-light); font-weight: 300; line-height: 1.5; }
+
+/* Review */
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.review-item { background: var(--off-white); padding: 14px 16px; border: 1px solid var(--border); }
+.review-label { font-size: 0.6em; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 5px; }
+.review-value { font-size: 0.88em; font-weight: 500; color: var(--text); }
+.review-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 24px; border: 1px solid var(--border); background: var(--white);
+}
+.review-total-left p { font-size: 0.7em; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+.review-total-price { font-family: 'Cormorant Garamond', serif; font-size: 1.8em; font-weight: 400; }
+.review-total-note { font-size: 0.75em; color: var(--text-light); font-weight: 300; text-align: right; line-height: 1.6; }
+
+.cust-footer {
+  padding: 18px 32px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; background: var(--white);
+}
+.step-info { font-size: 0.72em; color: var(--text-light); letter-spacing: 1px; }
+.footer-btns { display: flex; gap: 10px; }
+.btn-back-cust {
+  padding: 12px 24px; background: none; border: 1px solid var(--border);
+  color: var(--text-mid); font-family: 'Jost', sans-serif; font-size: 0.72em;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+}
+.btn-back-cust:hover { border-color: var(--border-dark); }
+.btn-next-cust {
+  padding: 12px 28px; background: var(--black); border: none;
+  color: var(--white); font-family: 'Jost', sans-serif; font-size: 0.72em;
+  font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+}
+.btn-next-cust:hover { background: #333; }
+
+/* ── CART DRAWER ── */
+.cart-overlay { display: none; position: fixed; inset: 0; z-index: 800; background: rgba(15,15,13,0.4); }
+.cart-overlay.open { display: block; }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 400px;
+  background: var(--white); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 801;
+  transform: translateX(100%); transition: transform 0.3s ease;
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-hdr { padding: 22px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.cart-hdr h3 { font-size: 1em; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+.cart-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.cart-empty-msg { text-align: center; padding: 60px 20px; color: var(--text-light); font-size: 0.85em; font-weight: 300; line-height: 2; }
+.cart-item { display: flex; gap: 14px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.cart-item img { width: 72px; height: 90px; object-fit: cover; flex-shrink: 0; background: var(--off-white); }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 0.78em; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 5px; }
+.cart-item-custom { font-size: 0.72em; color: var(--text-light); line-height: 1.6; margin-bottom: 6px; }
+.cart-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1em; }
+.cart-remove { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 0.8em; flex-shrink: 0; align-self: flex-start; transition: color 0.2s; }
+.cart-remove:hover { color: #c0392b; }
+.cart-ftr { padding: 18px 24px; border-top: 1px solid var(--border); }
+.cart-subtotal { display: flex; justify-content: space-between; margin-bottom: 14px; }
+.cart-subtotal span { font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; }
+.cart-subtotal .price { font-family: 'Cormorant Garamond', serif; font-size: 1.2em; letter-spacing: 0; text-transform: none; }
+.btn-checkout-main {
+  width: 100%; padding: 15px; background: var(--black); color: var(--white);
+  font-family: 'Jost', sans-serif; font-size: 0.75em; font-weight: 500;
+  letter-spacing: 2.5px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s;
+}
+.btn-checkout-main:hover { background: #333; }
+
+/* ── AUTH MODAL ── */
+.auth-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1200;
+  background: rgba(15,15,13,0.65); align-items: center; justify-content: center; padding: 20px;
+}
+.auth-overlay.open { display: flex; }
+.auth-box {
+  background: var(--white); width: 100%; max-width: 440px;
+  padding: 48px 44px; position: relative;
+  animation: slideUp 0.25s ease;
+}
+.auth-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.1em; color: var(--text-light); cursor: pointer; }
+.auth-logo { text-align: center; margin-bottom: 6px; }
+.auth-logo img { height: 32px; object-fit: contain; margin: 0 auto; }
+.auth-context { text-align: center; font-size: 0.78em; color: var(--text-light); margin-bottom: 28px; font-weight: 300; line-height: 1.6; }
+.auth-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.auth-tab {
+  flex: 1; padding: 11px; background: none; border: none;
+  border-bottom: 2px solid transparent;
+  font-family: 'Jost', sans-serif; font-size: 0.7em; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-light); cursor: pointer; transition: all 0.2s;
+}
+.auth-tab.active { color: var(--text); border-bottom-color: var(--black); }
+.auth-field { margin-bottom: 14px; }
+.auth-field label { display: block; font-size: 0.65em; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 7px; }
+.auth-field input {
+  width: 100%; padding: 11px 13px; border: 1px solid var(--border);
+  background: var(--white); color: var(--text);
+  font-family: 'Jost', sans-serif; font-size: 0.88em; outline: none; transition: border-color 0.2s;
+}
+.auth-field input:focus { border-color: var(--text); }
+.auth-msg { font-size: 0.76em; padding: 10px 13px; margin-bottom: 12px; }
+.auth-msg.err { background: #fef2f2; border: 1px solid #fecaca; color: #c0392b; }
+.auth-msg.ok { background: var(--gold-bg); border: 1px solid #e0c97a; color: var(--gold); }
+.btn-auth-submit {
+  width: 100%; padding: 13px; background: var(--black); border: none;
+  color: var(--white); font-family: 'Jost', sans-serif; font-size: 0.75em;
+  font-weight: 500; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 6px;
+}
+.btn-auth-submit:hover { background: #333; }
+.auth-footnote { font-size: 0.72em; color: var(--text-light); text-align: center; margin-top: 14px; font-weight: 300; }
+
+/* ── ACCOUNT PAGE ── */
+.account-page { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 81px); }
+.account-sidebar {
+  border-right: 1px solid var(--border); padding: 40px 0; background: var(--off-white);
+}
+.acct-user { padding: 0 24px 28px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.acct-avatar {
+  width: 48px; height: 48px; background: var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.2em; color: var(--text-mid);
+  margin-bottom: 10px;
+}
+.acct-name { font-size: 0.88em; font-weight: 500; }
+.acct-email { font-size: 0.72em; color: var(--text-light); margin-top: 2px; }
+.acct-nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 24px; font-size: 0.72em; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-light); cursor: pointer; border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+.acct-nav-link:hover { color: var(--text); background: white; }
+.acct-nav-link.active { color: var(--text); background: white; border-left-color: var(--black); }
+.acct-signout {
+  margin: 20px 24px 0; padding: 10px; width: calc(100% - 48px);
+  background: none; border: 1px solid var(--border); color: var(--text-light);
+  font-family: 'Jost', sans-serif; font-size: 0.68em; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.acct-signout:hover { border-color: #c0392b; color: #c0392b; }
+.account-main { padding: 48px 64px; overflow-y: auto; }
+.acct-tab { display: none; }
+.acct-tab.active { display: block; }
+.acct-section-hdr { margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.acct-section-hdr h2 { font-size: 1.8em; font-weight: 300; font-style: italic; }
+.acct-section-hdr p { font-size: 0.82em; color: var(--text-light); margin-top: 6px; font-weight: 300; line-height: 1.6; }
+
+/* Measurements */
+.meas-progress {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; background: var(--off-white); border: 1px solid var(--border); margin-bottom: 28px;
+}
+.meas-track { flex: 1; height: 2px; background: var(--border); }
+.meas-fill { height: 100%; background: var(--black); transition: width 0.4s; width: 0%; }
+.meas-pct { font-size: 0.72em; color: var(--text-mid); font-weight: 500; white-space: nowrap; }
+.meas-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+.meas-section-title {
+  font-size: 0.6em; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.meas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mf label { display: block; font-size: 0.62em; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
+.mf input, .mf select, .mf textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  background: var(--white); color: var(--text); font-family: 'Jost', sans-serif; font-size: 0.85em;
+  outline: none; transition: border-color 0.2s; appearance: none;
+}
+.mf input:focus, .mf select:focus, .mf textarea:focus { border-color: var(--text); }
+.mf input::placeholder { color: var(--border-dark); }
+.mf .hint { font-size: 0.62em; color: var(--text-light); margin-top: 4px; }
+.mf.full { grid-column: span 2; }
+.mf textarea { min-height: 72px; resize: vertical; }
+.save-bar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px 24px; border: 1px solid var(--border); background: var(--off-white);
+}
+.save-note { font-size: 0.72em; color: var(--gold); margin-left: auto; font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); color: rgba(255,255,255,0.7);
+  padding: 64px 80px 40px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-logo img { height: 36px; object-fit: contain; margin-bottom: 16px; filter: brightness(0) invert(1); }
+.footer-brand p { font-size: 0.8em; color: rgba(255,255,255,0.45); line-height: 1.7; font-weight: 300; max-width: 260px; }
+.footer-col h4 { font-size: 0.62em; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 0.8em; color: rgba(255,255,255,0.4); margin-bottom: 10px; transition: color 0.2s; cursor: pointer; }
+.footer-col a:hover { color: rgba(255,255,255,0.8); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.7em; color: rgba(255,255,255,0.25); letter-spacing: 1px;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
+  background: var(--black); color: var(--white);
+  padding: 12px 24px; font-size: 0.75em; letter-spacing: 1.5px; text-transform: uppercase;
+  z-index: 9999; transition: transform 0.3s ease; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .nav-top { padding: 0 20px; height: 68px; }
+  .nav-center { display: none; }
+  .hero-content { padding: 0 28px; }
+  .home-cats { grid-template-columns: 1fr; }
+  .cat-tile { aspect-ratio: 4/3; }
+  .features-strip { grid-template-columns: 1fr; }
+  .feature-item { border-right: none; border-bottom: 1px solid var(--border); padding: 32px 28px; }
+  .shop-header { padding: 40px 24px 28px; }
+  .shop-toolbar { padding: 12px 24px; }
+  .products-grid { grid-template-columns: repeat(2,1fr); }
+  .cart-drawer { width: 100%; }
+  footer { padding: 48px 24px 32px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .account-page { grid-template-columns: 1fr; }
+  .account-sidebar { padding: 24px 0; border-right: none; border-bottom: 1px solid var(--border); }
+  .account-main { padding: 32px 24px; }
+  .meas-sections { grid-template-columns: 1fr; }
+  .meas-grid { grid-template-columns: 1fr; }
+  .mf.full { grid-column: span 1; }
+  .review-grid { grid-template-columns: 1fr; }
+  .opt-grid { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">Free consultations available — <strong>Request a Tailor</strong> today</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer;">
+      <img src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/672fedd4-3161-4e23-98e4-6579eff72e9d/logo.png?format=1500w" alt="by OTTOBELLI">
+    </div>
+    <div class="nav-center">
+      <div class="nav-dropdown">
+        <a href="#">Get Started</a>
+        <div class="nav-dropdown-menu">
+          <a href="#">About Us</a>
+          <a href="#">Why Custom?</a>
+          <a href="#">Request a Tailor</a>
+          <a href="#">Tailor's Kit</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#">Shop</a>
+        <div class="nav-dropdown-menu">
+          <a href="#" onclick="showShop('all');return false">2025 Spring/Summer</a>
+          <a href="#" onclick="showShop('shirts');return false">Shirts</a>
+          <a href="#" onclick="showShop('blazers');return false">Suits & Blazers</a>
+          <a href="#" onclick="showShop('pants');return false">Pants</a>
+          <a href="#" onclick="showShop('all');return false">Outerwear</a>
+          <a href="#" onclick="showShop('all');return false">Accessories</a>
+        </div>
+      </div>
+      <a href="#">Guides</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon-btn" onclick="showAccount()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="nav-account-label">Account</span>
+      </button>
+      <button class="nav-icon-btn" onclick="openCart()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home">
+  <section class="hero">
+    <img class="hero-img" src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/59905397-5267-47f9-aa00-f3bd83e85144/866509cf-4d01-45a9-944c-128ff7103240.png" alt="Ottobelli Spring Summer 25">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Spring / Summer '25</div>
+      <h1>Custom.<br><strong>Confident.</strong><br>Classic.</h1>
+      <p>Enjoy the luxury of personalized tailoring in the comfort of your home. Every garment made exactly to your measurements.</p>
+      <div class="hero-btns">
+        <button class="btn-black" onclick="showShop('all')">See Collection</button>
+        <button class="btn-border" onclick="showShop('blazers')">Suits & Blazers</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <div class="marquee-item">Made to Measure</div>
+      <div class="marquee-item">Italian Fabrics</div>
+      <div class="marquee-item">Bespoke Tailoring</div>
+      <div class="marquee-item">Free Consultations</div>
+      <div class="marquee-item">Ships to Canada</div>
+      <div class="marquee-item">3–4 Week Delivery</div>
+      <div class="marquee-item">Made to Measure</div>
+      <div class="marquee-item">Italian Fabrics</div>
+      <div class="marquee-item">Bespoke Tailoring</div>
+      <div class="marquee-item">Free Consultations</div>
+      <div class="marquee-item">Ships to Canada</div>
+      <div class="marquee-item">3–4 Week Delivery</div>
+    </div>
+  </div>
+
+  <div class="home-cats">
+    <div class="cat-tile" onclick="showShop('blazers')">
+      <img src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png" alt="Suits & Blazers">
+      <div class="cat-tile-overlay">
+        <div class="cat-tile-label">Collection</div>
+        <div class="cat-tile-name">Suits &amp; Blazers</div>
+        <div class="cat-tile-link">Shop Now</div>
+      </div>
+    </div>
+    <div class="cat-tile" onclick="showShop('shirts')">
+      <img src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/d17fcc8f-756d-4f86-b3cd-a3fd9e325590/ChatGPT+Image+May+15%2C+2025%2C+10_16_47+PM.png" alt="Shirts">
+      <div class="cat-tile-overlay">
+        <div class="cat-tile-label">Collection</div>
+        <div class="cat-tile-name">Dress Shirts</div>
+        <div class="cat-tile-link">Shop Now</div>
+      </div>
+    </div>
+    <div class="cat-tile" onclick="showShop('pants')">
+      <img src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/19c4700f-c802-4c69-81b1-f64b56c3c669/ChatGPT+Image+May+15%2C+2025%2C+08_46_07+PM.png" alt="Pants">
+      <div class="cat-tile-overlay">
+        <div class="cat-tile-label">Collection</div>
+        <div class="cat-tile-name">Trousers</div>
+        <div class="cat-tile-link">Shop Now</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon">✂</div>
+      <h3>Expert Tailoring</h3>
+      <p>Our tailors visit you at home to take precise measurements and guide you through every customization option.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">◈</div>
+      <h3>Premium Fabrics</h3>
+      <p>Select from our curated range of Italian and British mill fabrics, sourced from the world's finest weavers.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">⟡</div>
+      <h3>3–4 Week Delivery</h3>
+      <p>Every garment is handcrafted to your exact specifications and delivered within three to four weeks.</p>
+    </div>
+  </div>
+
+  <section class="testimonial-section">
+    <div class="testimonial-quote">"I've never had a suit that fit me so perfectly. The craftsmanship is exceptional, and I can tell it's built to last."</div>
+    <div class="testimonial-author">— Alejandro Jimenez</div>
+  </section>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="page-shop">
+  <div class="shop-header">
+    <div style="font-size:0.65em;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;" id="shop-breadcrumb">Shop / All</div>
+    <h1 id="shop-title">All Collections</h1>
+    <p id="shop-desc">Every piece made to your exact measurements.</p>
+  </div>
+  <div class="shop-toolbar">
+    <div class="filter-pills">
+      <button class="pill active" onclick="filterProducts('all',this)">All</button>
+      <button class="pill" onclick="filterProducts('blazers',this)">Suits & Blazers</button>
+      <button class="pill" onclick="filterProducts('shirts',this)">Shirts</button>
+      <button class="pill" onclick="filterProducts('pants',this)">Pants</button>
+    </div>
+    <div class="item-count" id="item-count">9 items</div>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<!-- ACCOUNT PAGE -->
+<div id="page-account">
+  <div style="padding:48px 80px 32px;border-bottom:1px solid var(--border);">
+    <div style="font-size:0.65em;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;">My Account</div>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.8em;font-weight:300;font-style:italic;" id="acct-welcome">Welcome</h1>
+  </div>
+  <div class="account-page">
+    <aside class="account-sidebar">
+      <div class="acct-user">
+        <div class="acct-avatar" id="acct-avatar">U</div>
+        <div class="acct-name" id="acct-name">—</div>
+        <div class="acct-email" id="acct-email-display">—</div>
+      </div>
+      <div class="acct-nav-link active" id="anav-measurements" onclick="switchAcctTab('measurements',this)">⟡ &nbsp;Body Measurements</div>
+      <div class="acct-nav-link" id="anav-orders" onclick="switchAcctTab('orders',this)">◈ &nbsp;Orders</div>
+      <div class="acct-nav-link" id="anav-profile" onclick="switchAcctTab('profile',this)">✦ &nbsp;Profile</div>
+      <button class="acct-signout" onclick="doSignOut()">Sign Out</button>
+    </aside>
+    <main class="account-main">
+
+      <!-- MEASUREMENTS -->
+      <div class="acct-tab active" id="atab-measurements">
+        <div class="acct-section-hdr">
+          <h2>Body Measurements</h2>
+          <p>Saved once, applied to every order. All values in centimetres unless noted. Need help? <a href="#" style="color:var(--gold);">Download our guide.</a></p>
+        </div>
+        <div class="meas-progress">
+          <span style="font-size:0.7em;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);">Profile completion</span>
+          <div class="meas-track"><div class="meas-fill" id="meas-fill"></div></div>
+          <span class="meas-pct" id="meas-pct">0%</span>
+        </div>
+        <div id="meas-saved-msg"></div>
+        <div class="meas-sections">
+          <div>
+            <div class="meas-section-title">Upper Body</div>
+            <div class="meas-grid">
+              <div class="mf"><label>Chest</label><input type="number" id="m-chest" placeholder="e.g. 100" oninput="updateMeasProgress()"><div class="hint">Around fullest part (cm)</div></div>
+              <div class="mf"><label>Waist</label><input type="number" id="m-waist" placeholder="e.g. 85" oninput="updateMeasProgress()"><div class="hint">Natural waistline (cm)</div></div>
+              <div class="mf"><label>Hips</label><input type="number" id="m-hips" placeholder="e.g. 98" oninput="updateMeasProgress()"><div class="hint">Fullest part (cm)</div></div>
+              <div class="mf"><label>Shoulders</label><input type="number" id="m-shoulders" placeholder="e.g. 46" oninput="updateMeasProgress()"><div class="hint">Seam to seam (cm)</div></div>
+              <div class="mf"><label>Sleeve Length</label><input type="number" id="m-sleeve" placeholder="e.g. 65" oninput="updateMeasProgress()"><div class="hint">Shoulder to wrist (cm)</div></div>
+              <div class="mf"><label>Neck</label><input type="number" id="m-neck" placeholder="e.g. 39" oninput="updateMeasProgress()"><div class="hint">Base of neck (cm)</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="meas-section-title">Lower Body</div>
+            <div class="meas-grid">
+              <div class="mf"><label>Inseam</label><input type="number" id="m-inseam" placeholder="e.g. 80" oninput="updateMeasProgress()"><div class="hint">Crotch to ankle (cm)</div></div>
+              <div class="mf"><label>Outseam</label><input type="number" id="m-outseam" placeholder="e.g. 108" oninput="updateMeasProgress()"><div class="hint">Waist to ankle (cm)</div></div>
+              <div class="mf"><label>Thigh</label><input type="number" id="m-thigh" placeholder="e.g. 58" oninput="updateMeasProgress()"><div class="hint">Upper thigh (cm)</div></div>
+              <div class="mf"><label>Knee</label><input type="number" id="m-knee" placeholder="e.g. 40" oninput="updateMeasProgress()"><div class="hint">Around knee (cm)</div></div>
+              <div class="mf"><label>Calf</label><input type="number" id="m-calf" placeholder="e.g. 37" oninput="updateMeasProgress()"><div class="hint">Fullest part (cm)</div></div>
+              <div class="mf"><label>Ankle</label><input type="number" id="m-ankle" placeholder="e.g. 24" oninput="updateMeasProgress()"><div class="hint">Around ankle (cm)</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="meas-section-title">Jacket & Blazer</div>
+            <div class="meas-grid">
+              <div class="mf"><label>Jacket Length</label><input type="number" id="m-jacket-length" placeholder="e.g. 75" oninput="updateMeasProgress()"><div class="hint">Nape to hem (cm)</div></div>
+              <div class="mf"><label>Back Length</label><input type="number" id="m-back-length" placeholder="e.g. 47" oninput="updateMeasProgress()"><div class="hint">Nape to waist (cm)</div></div>
+              <div class="mf"><label>Bicep</label><input type="number" id="m-bicep" placeholder="e.g. 35" oninput="updateMeasProgress()"><div class="hint">Flexed upper arm (cm)</div></div>
+              <div class="mf"><label>Wrist</label><input type="number" id="m-wrist" placeholder="e.g. 17" oninput="updateMeasProgress()"><div class="hint">Around wrist (cm)</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="meas-section-title">Body Profile</div>
+            <div class="meas-grid">
+              <div class="mf"><label>Height</label><input type="number" id="m-height" placeholder="e.g. 180" oninput="updateMeasProgress()"><div class="hint">cm</div></div>
+              <div class="mf"><label>Weight</label><input type="number" id="m-weight" placeholder="e.g. 80" oninput="updateMeasProgress()"><div class="hint">kg</div></div>
+              <div class="mf full">
+                <label>Posture</label>
+                <select id="m-posture" oninput="updateMeasProgress()">
+                  <option value="">Select posture type</option>
+                  <option value="standard">Standard</option>
+                  <option value="forward_shoulders">Forward Shoulders</option>
+                  <option value="square_shoulders">Square / High Shoulders</option>
+                  <option value="sloping_shoulders">Sloping Shoulders</option>
+                  <option value="erect">Erect / Military</option>
+                </select>
+              </div>
+              <div class="mf full">
+                <label>Fit Notes</label>
+                <textarea id="m-notes" placeholder="Any preferences: extra room in shoulders, longer jacket length, etc..." oninput="updateMeasProgress()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="save-bar">
+          <button class="btn-black" onclick="saveMeasurements()">Save Measurements</button>
+          <button class="btn-border" onclick="clearMeasurements()" style="padding:13px 24px;">Clear All</button>
+          <span class="save-note" id="save-note"></span>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="acct-tab" id="atab-orders">
+        <div class="acct-section-hdr"><h2>Order History</h2><p>Your completed and in-progress orders.</p></div>
+        <div style="padding:60px;text-align:center;border:1px solid var(--border);background:var(--off-white);">
+          <p style="color:var(--text-light);font-size:0.85em;font-weight:300;margin-bottom:20px;">No orders yet.</p>
+          <button class="btn-black" onclick="showShop('all')">Explore Collection</button>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="acct-tab" id="atab-profile">
+        <div class="acct-section-hdr"><h2>Profile</h2><p>Your contact details.</p></div>
+        <div style="max-width:400px;">
+          <div class="mf" style="margin-bottom:14px;"><label>Full Name</label><input type="text" id="p-name"></div>
+          <div class="mf" style="margin-bottom:14px;"><label>Email</label><input type="email" id="p-email" readonly style="opacity:0.4;cursor:not-allowed;"></div>
+          <div class="mf" style="margin-bottom:24px;"><label>Phone</label><input type="tel" id="p-phone" placeholder="+1 416 000 0000"></div>
+          <button class="btn-black" onclick="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-hdr">
+    <h3>Cart</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty-msg" id="cart-empty">Your cart is empty.<br>Explore our collections to begin.</div>
+    <div id="cart-items"></div>
+  </div>
+  <div class="cart-ftr">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span class="price" id="cart-total">$0.00</span>
+    </div>
+    <button class="btn-checkout-main" onclick="triggerCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- CUSTOMIZER MODAL -->
+<div class="overlay" id="cust-overlay">
+  <div class="customizer">
+    <div class="cust-header">
+      <div class="cust-header-left">
+        <h2 id="cust-title">Customize Your Blazer</h2>
+        <p id="cust-sub">Step-by-step personalization — your choices, your garment</p>
+      </div>
+      <button class="close-btn" onclick="closeCust()">✕</button>
+    </div>
+    <div class="step-tabs" id="step-tabs"></div>
+    <div class="cust-body" id="cust-body"></div>
+    <div class="cust-footer">
+      <div class="step-info" id="step-info">Step 1 of 6</div>
+      <div class="footer-btns">
+        <button class="btn-back-cust" id="btn-back" onclick="custPrev()">Back</button>
+        <button class="btn-next-cust" id="btn-next" onclick="custNext()">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-logo"><img src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/672fedd4-3161-4e23-98e4-6579eff72e9d/logo.png?format=1500w" alt="by OTTOBELLI"></div>
+    <div class="auth-context" id="auth-context">Sign in or create your account</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="t-signin" onclick="switchAuthTab('signin')">Sign In</button>
+      <button class="auth-tab" id="t-signup" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+    <div id="auth-msg"></div>
+    <div id="form-signin">
+      <div class="auth-field"><label>Email</label><input type="email" id="si-email" placeholder="your@email.com"></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="si-pass" placeholder="••••••••"></div>
+      <button class="btn-auth-submit" onclick="doSignIn()">Sign In</button>
+    </div>
+    <div id="form-signup" style="display:none;">
+      <div class="auth-field"><label>Full Name</label><input type="text" id="su-name" placeholder="Your full name"></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="su-email" placeholder="your@email.com"></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="su-pass" placeholder="Min. 6 characters"></div>
+      <button class="btn-auth-submit" onclick="doSignUp()">Create Account</button>
+    </div>
+    <div class="auth-footnote">By continuing, you agree to our Terms of Service and Privacy Policy.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/6db137d4-5809-462d-9b3a-a0a6e8321014/LOGO_WHITE+TEXT.png" alt="by OTTOBELLI"></div>
+      <p>Made-to-measure suits, shirts & overcoats for men & women. Expert tailoring at your door.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a onclick="showShop('blazers')">Suits & Blazers</a>
+      <a onclick="showShop('shirts')">Shirts</a>
+      <a onclick="showShop('pants')">Pants</a>
+      <a>Outerwear</a>
+      <a>Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Started</h4>
+      <a>About Us</a>
+      <a>Why Custom?</a>
+      <a>Request a Tailor</a>
+      <a>Tailor's Kit</a>
+      <a>Guides</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a>help@ottobelli.ca</a>
+      <a>1+(416) 970-0172</a>
+      <a>12834 Fashion BLVD<br>Toronto, ON L5C 4G6</a>
+      <a style="margin-top:8px;">Terms & Conditions</a>
+      <a>Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 by OTTOBELLI. All rights reserved.</span>
+    <span>Made-to-Measure · Toronto, Canada</span>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+var PRODUCTS = [
+  { id:1, cat:'blazers', name:'SKY BLUE — SUMMER', desc:'Plain weave, lightweight summer wool', price:680, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/f897b234-9a33-43ce-a892-98db877bd414/ChatGPT+Image+May+15%2C+2025%2C+08_37_21+PM.png', badge:'Summer \'25', type:'blazer' },
+  { id:2, cat:'blazers', name:'ASH GRAY — WOOL', desc:'Plain weave Italian wool, year-round', price:680, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ef707086-ec11-4523-8d65-ab760388eea7/ChatGPT+Image+May+15%2C+2025%2C+08_43_28+PM.png', type:'blazer' },
+  { id:3, cat:'blazers', name:'NAVY BLUE — WOOL', desc:'Classic navy, plain weave 100% wool', price:680, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png', badge:'Best Seller', type:'blazer' },
+  { id:4, cat:'blazers', name:'JET BLACK — ALL SEASON', desc:'100% wool, versatile year-round wear', price:680, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/7f2a9a9d-5cc4-4dad-ac49-8d82f965e4fc/black+font.png', type:'blazer' },
+  { id:5, cat:'blazers', name:'CHARCOAL GRAY — WOOL', desc:'Plain weave, rich charcoal tone', price:680, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/19c4700f-c802-4c69-81b1-f64b56c3c669/ChatGPT+Image+May+15%2C+2025%2C+08_46_07+PM.png', type:'blazer' },
+  { id:6, cat:'shirts', name:'WHITE OXFORD TEXTURE', desc:'Egyptian cotton, semi-spread collar', price:145, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/d17fcc8f-756d-4f86-b3cd-a3fd9e325590/ChatGPT+Image+May+15%2C+2025%2C+10_16_47+PM.png', type:'shirt' },
+  { id:7, cat:'shirts', name:'SKY BLUE COTTON-SILK', desc:'Luxurious cotton-silk blend', price:145, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/316d9a29-b87d-465d-8a4a-2240a09f7eff/ChatGPT+Image+May+15%2C+2025%2C+10_02_20+PM.png', badge:'New', type:'shirt' },
+  { id:8, cat:'shirts', name:'BLACK COTTON-SILK', desc:'Sleek black cotton-silk', price:145, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/4bdf92ab-f405-4fb5-adb2-69728a852e2b/ChatGPT+Image+May+15%2C+2025%2C+10_05_40+PM.png', type:'shirt' },
+  { id:9, cat:'shirts', name:'NAVY BLUE STRIPES', desc:'Classic navy stripe cotton', price:145, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ff58a9c4-8ac5-4011-a484-ea613dae1b4b/ChatGPT+Image+May+15%2C+2025%2C+08_54_36+PM.png', type:'shirt' },
+  { id:10, cat:'pants', name:'CHARCOAL WOOL TROUSER', desc:'Italian wool, flat front', price:320, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/19c4700f-c802-4c69-81b1-f64b56c3c669/ChatGPT+Image+May+15%2C+2025%2C+08_46_07+PM.png', type:'pants' },
+  { id:11, cat:'pants', name:'NAVY WOOL TROUSER', desc:'Classic navy, tailored fit', price:320, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png', type:'pants' },
+];
+
+var STEPS_BLAZER = [
+  { id:'fabric', label:'Fabric', title:'Choose Your Fabric', desc:'Select from our curated Italian and British mill fabrics.', type:'grid', options:[
+    { id:'navy_wool', label:'Navy Wool', sub:'Italian Mill', color:'#1a2744' },
+    { id:'charcoal', label:'Charcoal', sub:'British Mill', color:'#3a3a3a' },
+    { id:'sky_blue', label:'Sky Blue', sub:'Summer Wool', color:'#4a7aaa' },
+    { id:'camel', label:'Camel', sub:'Cashmere Blend', color:'#c4966a' },
+    { id:'black', label:'Jet Black', sub:'All Season', color:'#111' },
+    { id:'ash_gray', label:'Ash Gray', sub:'Italian Mill', color:'#8a8880' },
+  ]},
+  { id:'lapel', label:'Lapel', title:'Select Lapel Style', desc:'The lapel defines the character of your jacket.', type:'grid', options:[
+    { id:'notch', label:'Notch Lapel', sub:'Classic & versatile', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png' },
+    { id:'peak', label:'Peak Lapel', sub:'Bold & authoritative', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ef707086-ec11-4523-8d65-ab760388eea7/ChatGPT+Image+May+15%2C+2025%2C+08_43_28+PM.png' },
+    { id:'shawl', label:'Shawl Lapel', sub:'Evening & formal', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/f897b234-9a33-43ce-a892-98db877bd414/ChatGPT+Image+May+15%2C+2025%2C+08_37_21+PM.png' },
+  ]},
+  { id:'lining', label:'Lining', title:'Choose Your Lining', desc:'Express yourself through your jacket\'s inner lining.', type:'grid', options:[
+    { id:'black_satin', label:'Black Satin', sub:'Timeless', color:'#111' },
+    { id:'navy_silk', label:'Navy Silk', sub:'Refined', color:'#1a2744' },
+    { id:'burgundy', label:'Burgundy', sub:'Distinctive', color:'#6b1a2a' },
+    { id:'cream', label:'Cream', sub:'Elegant', color:'#f5f0e8' },
+    { id:'gold_silk', label:'Gold Silk', sub:'Statement', color:'#c9a84c' },
+    { id:'paisley', label:'Paisley Print', sub:'Showstopper', color:'#4a2040' },
+  ]},
+  { id:'buttons', label:'Buttons', title:'Select Button Style', desc:'The finishing detail — choose the perfect button.', type:'grid', options:[
+    { id:'horn_dark', label:'Dark Horn', sub:'Natural', color:'#3a2a1a' },
+    { id:'horn_light', label:'Light Horn', sub:'Natural', color:'#c4a882' },
+    { id:'antique_gold', label:'Antique Gold', sub:'Metal', color:'#b8912a' },
+    { id:'silver', label:'Silver', sub:'Metal', color:'#c0c0c0' },
+    { id:'black_resin', label:'Black Resin', sub:'Modern', color:'#1a1a1a' },
+  ]},
+  { id:'fit', label:'Fit', title:'Choose Your Fit', desc:'Your preferred silhouette.', type:'list', options:[
+    { id:'slim', label:'Slim Fit', desc:'Close to the body. Clean, modern silhouette. Best for athletic builds.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png' },
+    { id:'classic', label:'Classic Fit', desc:'Timeless proportions. Comfortable room through chest and waist.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ef707086-ec11-4523-8d65-ab760388eea7/ChatGPT+Image+May+15%2C+2025%2C+08_43_28+PM.png' },
+    { id:'relaxed', label:'Relaxed Fit', desc:'Generous, easy silhouette. Contemporary and comfortable.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/f897b234-9a33-43ce-a892-98db877bd414/ChatGPT+Image+May+15%2C+2025%2C+08_37_21+PM.png' },
+  ]},
+  { id:'review', label:'Review', title:'Review Your Order', desc:'Confirm your choices before adding to cart.', type:'review' },
+];
+var STEPS_SHIRT = [
+  { id:'fabric', label:'Fabric', title:'Choose Your Fabric', desc:'From crisp Egyptian cotton to luxurious silk blends.', type:'grid', options:[
+    { id:'white_poplin', label:'White Poplin', sub:'Egyptian Cotton', color:'#f8f8f8' },
+    { id:'blue_poplin', label:'Blue Poplin', sub:'Egyptian Cotton', color:'#3a6ea8' },
+    { id:'white_twill', label:'White Twill', sub:'Sateen finish', color:'#efefef' },
+    { id:'navy_stripe', label:'Navy Stripe', sub:'Cotton', color:'#1a2744' },
+    { id:'sky_silk', label:'Sky Blue Silk', sub:'Cotton-Silk', color:'#5b8bc2' },
+    { id:'black_silk', label:'Black Silk', sub:'Cotton-Silk', color:'#1a1a1a' },
+  ]},
+  { id:'collar', label:'Collar', title:'Select Collar Style', desc:'The collar frames your face and sets the tone.', type:'grid', options:[
+    { id:'spread', label:'Spread', sub:'Modern & open', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/d17fcc8f-756d-4f86-b3cd-a3fd9e325590/ChatGPT+Image+May+15%2C+2025%2C+10_16_47+PM.png' },
+    { id:'semi_spread', label:'Semi-Spread', sub:'Versatile classic', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/316d9a29-b87d-465d-8a4a-2240a09f7eff/ChatGPT+Image+May+15%2C+2025%2C+10_02_20+PM.png' },
+    { id:'point', label:'Point', sub:'Traditional', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/316b15dc-41d0-498e-94a1-914152596234/ChatGPT+Image+May+15%2C+2025%2C+10_13_25+PM.png' },
+    { id:'button_down', label:'Button Down', sub:'Smart casual', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/4bdf92ab-f405-4fb5-adb2-69728a852e2b/ChatGPT+Image+May+15%2C+2025%2C+10_05_40+PM.png' },
+  ]},
+  { id:'cuff', label:'Cuffs', title:'Choose Cuff Style', desc:'The final flourish of a great shirt.', type:'grid', options:[
+    { id:'barrel_1', label:'Barrel — 1 btn', sub:'Clean & simple', color:'#e8e8e8' },
+    { id:'barrel_2', label:'Barrel — 2 btn', sub:'Extra adjustment', color:'#ddd' },
+    { id:'french', label:'French Cuff', sub:'Requires cufflinks', color:'#d0d0d0' },
+  ]},
+  { id:'fit', label:'Fit', title:'Choose Your Fit', desc:'How you like your shirt to sit.', type:'list', options:[
+    { id:'slim', label:'Slim Fit', desc:'Fitted through chest and waist. No excess fabric. Modern silhouette.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/d17fcc8f-756d-4f86-b3cd-a3fd9e325590/ChatGPT+Image+May+15%2C+2025%2C+10_16_47+PM.png' },
+    { id:'regular', label:'Regular Fit', desc:'Classic proportions with comfortable ease throughout.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/316d9a29-b87d-465d-8a4a-2240a09f7eff/ChatGPT+Image+May+15%2C+2025%2C+10_02_20+PM.png' },
+    { id:'relaxed', label:'Relaxed Fit', desc:'Generous cut — ideal for a casual, untucked look.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/4bdf92ab-f405-4fb5-adb2-69728a852e2b/ChatGPT+Image+May+15%2C+2025%2C+10_05_40+PM.png' },
+  ]},
+  { id:'monogram', label:'Monogram', title:'Add a Monogram', desc:'Personalize with embroidered initials.', type:'grid', options:[
+    { id:'none', label:'No Monogram', sub:'Clean finish', color:'#e8e4dc' },
+    { id:'cuff_white', label:'Cuff — White', sub:'Subtle', color:'#f0f0f0' },
+    { id:'cuff_gold', label:'Cuff — Gold', sub:'Prestige', color:'#c9a84c' },
+    { id:'chest_white', label:'Chest — White', sub:'Visible', color:'#e8e8e8' },
+  ]},
+  { id:'review', label:'Review', title:'Review Your Shirt', desc:'Confirm your choices before adding to cart.', type:'review' },
+];
+var STEPS_PANTS = [
+  { id:'fabric', label:'Fabric', title:'Choose Your Fabric', desc:'Premium wools and blends for every occasion.', type:'grid', options:[
+    { id:'navy', label:'Navy Wool', sub:'Italian Mill', color:'#1a2744' },
+    { id:'charcoal', label:'Charcoal', sub:'British Mill', color:'#3a3a3a' },
+    { id:'mid_grey', label:'Mid Grey', sub:'Italian Mill', color:'#7a7a7a' },
+    { id:'black', label:'Black Wool', sub:'All Season', color:'#111' },
+    { id:'tan', label:'Tan Chino', sub:'Stretch Cotton', color:'#c4966a' },
+  ]},
+  { id:'pleat', label:'Pleat', title:'Select Pleat Style', desc:'Defines the silhouette from waist to hip.', type:'grid', options:[
+    { id:'flat', label:'Flat Front', sub:'Modern & slim', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png' },
+    { id:'single', label:'Single Pleat', sub:'Classic elegance', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ef707086-ec11-4523-8d65-ab760388eea7/ChatGPT+Image+May+15%2C+2025%2C+08_43_28+PM.png' },
+    { id:'double', label:'Double Pleat', sub:'Generous & relaxed', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/f897b234-9a33-43ce-a892-98db877bd414/ChatGPT+Image+May+15%2C+2025%2C+08_37_21+PM.png' },
+  ]},
+  { id:'hem', label:'Hem', title:'Choose Hem Finish', desc:'How your trousers finish at the ankle.', type:'grid', options:[
+    { id:'plain', label:'Plain Hem', sub:'Clean & modern', color:'#2a2a2a' },
+    { id:'turn_up', label:'Turn-Up', sub:'Classic cuff', color:'#3a3a3a' },
+    { id:'raw', label:'Raw Edge', sub:'Contemporary', color:'#222' },
+  ]},
+  { id:'fit', label:'Fit', title:'Choose Your Fit', desc:'Your preferred trouser silhouette.', type:'list', options:[
+    { id:'slim', label:'Slim Leg', desc:'Tapered through thigh and leg. Precise modern silhouette.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ab26670f-4533-4a3b-be13-1131eaec6349/ChatGPT+Image+May+14%2C+2025%2C+11_58_46+PM.png' },
+    { id:'straight', label:'Straight Leg', desc:'Even width from hip to hem. Timeless proportions.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/ef707086-ec11-4523-8d65-ab760388eea7/ChatGPT+Image+May+15%2C+2025%2C+08_43_28+PM.png' },
+    { id:'wide', label:'Wide Leg', desc:'Full silhouette from waist down. Editorial and relaxed.', img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/f897b234-9a33-43ce-a892-98db877bd414/ChatGPT+Image+May+15%2C+2025%2C+08_37_21+PM.png' },
+  ]},
+  { id:'review', label:'Review', title:'Review Your Trousers', desc:'Confirm choices before adding to cart.', type:'review' },
+];
+
+function getSteps(type) {
+  if (type === 'blazer') return STEPS_BLAZER;
+  if (type === 'shirt') return STEPS_SHIRT;
+  return STEPS_PANTS;
+}
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+var currentUser = null;
+var cart = JSON.parse(localStorage.getItem('ottobelli_cart')||'[]');
+var mockUsers = JSON.parse(localStorage.getItem('ottobelli_users')||'{}');
+var custProduct = null, custStep = 0, custSel = {}, authCb = null;
+var authMode = 'signin';
+
+// ── PAGES ────────────────────────────────────────────────────────────────────
+function showPage(p) {
+  ['home','shop','account'].forEach(function(n) {
+    document.getElementById('page-'+n).style.display = n===p?'block':'none';
+  });
+  window.scrollTo(0,0);
+}
+function showShop(cat) {
+  showPage('shop');
+  var titles = {all:'All Collections',blazers:'Suits & Blazers',shirts:'Shirts',pants:'Pants'};
+  document.getElementById('shop-title').textContent = titles[cat]||titles.all;
+  document.getElementById('shop-breadcrumb').textContent = 'Shop / '+(titles[cat]||'All');
+  filterProducts(cat);
+}
+function filterProducts(cat, btn) {
+  if(btn){ document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active');}); btn.classList.add('active'); }
+  var list = cat==='all' ? PRODUCTS : PRODUCTS.filter(function(p){return p.cat===cat;});
+  document.getElementById('item-count').textContent = list.length+' item'+(list.length!==1?'s':'');
+  document.getElementById('products-grid').innerHTML = list.map(function(p){
+    return '<div class="product-card" onclick="openCust('+p.id+')">'
+      +'<div class="product-img-wrap">'
+      +(p.badge?'<div class="product-tag">'+p.badge+'</div>':'')
+      +'<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'
+      +'</div>'
+      +'<div class="product-info">'
+      +'<div class="product-name">'+p.name+'</div>'
+      +'<div class="product-detail">'+p.desc+'</div>'
+      +'<div class="product-footer">'
+      +'<div class="product-price">from $'+p.price.toLocaleString()+'</div>'
+      +'<button class="btn-customize" onclick="event.stopPropagation();openCust('+p.id+')">Customize</button>'
+      +'</div></div></div>';
+  }).join('');
+}
+renderProducts();
+function renderProducts(){ filterProducts('all'); }
+
+// ── CUSTOMIZER ───────────────────────────────────────────────────────────────
+function openCust(id) {
+  custProduct = PRODUCTS.find(function(p){return p.id===id;});
+  if(!custProduct) return;
+  custStep=0; custSel={};
+  document.getElementById('cust-title').textContent = 'Customize: '+custProduct.name;
+  renderCust();
+  document.getElementById('cust-overlay').classList.add('open');
+}
+function closeCust(){ document.getElementById('cust-overlay').classList.remove('open'); }
+function renderCust(){
+  var steps = getSteps(custProduct.type);
+  var s = steps[custStep];
+  document.getElementById('step-info').textContent = 'Step '+(custStep+1)+' of '+steps.length;
+  document.getElementById('btn-back').style.display = custStep===0?'none':'';
+  document.getElementById('btn-next').textContent = custStep===steps.length-1?'Add to Cart':'Continue';
+  // Tabs
+  document.getElementById('step-tabs').innerHTML = steps.map(function(st,i){
+    var cls = i===custStep?'active':i<custStep?'done':'';
+    return '<div class="step-tab '+cls+'"><span class="step-num">'+(i<custStep?'✓':(i+1))+'</span>'+st.label+'</div>';
+  }).join('');
+  // Content
+  var html = '<h3>'+s.title+'</h3><p>'+s.desc+'</p>';
+  if(s.type==='grid'){
+    html += '<div class="opt-grid">';
+    s.options.forEach(function(o){
+      var sel = custSel[s.id]===o.id?' sel':'';
+      html += '<div class="opt-card'+sel+'" onclick="pickOpt(\''+s.id+'\',\''+o.id+'\',this)">';
+      if(o.img) html += '<img class="opt-img" src="'+o.img+'" alt="'+o.label+'" loading="lazy">';
+      else if(o.color) html += '<div class="opt-swatch" style="background:'+o.color+';"></div>';
+      html += '<div class="opt-label">'+o.label+'<div class="opt-sub">'+(o.sub||'')+'</div></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  } else if(s.type==='list'){
+    html += '<div class="opt-list">';
+    s.options.forEach(function(o){
+      var sel = custSel[s.id]===o.id?' sel':'';
+      html += '<div class="opt-row'+sel+'" onclick="pickRow(\''+s.id+'\',\''+o.id+'\',this)">'
+        +'<img src="'+o.img+'" alt="'+o.label+'" loading="lazy">'
+        +'<div class="opt-row-body"><h4>'+o.label+'</h4><p>'+o.desc+'</p></div>'
+        +'</div>';
+    });
+    html += '</div>';
+  } else if(s.type==='review'){
+    html += '<div class="review-grid">';
+    steps.slice(0,-1).forEach(function(st){
+      var opt = st.options && st.options.find(function(o){return o.id===custSel[st.id];});
+      html += '<div class="review-item"><div class="review-label">'+st.label+'</div>'
+        +'<div class="review-value">'+(opt?opt.label:'<span style="color:var(--border-dark)">Not selected</span>')+'</div></div>';
+    });
+    html += '</div>';
+    html += '<div class="review-total"><div class="review-total-left"><p>Total Price</p><div class="review-total-price">$'+custProduct.price.toLocaleString()+'</div></div>'
+      +'<div class="review-total-note">Handcrafted to order.<br>Estimated delivery: 3–4 weeks.</div></div>';
+  }
+  document.getElementById('cust-body').innerHTML = html;
+  document.getElementById('cust-body').scrollTop = 0;
+}
+function pickOpt(sid,oid,el){ custSel[sid]=oid; el.closest('.opt-grid').querySelectorAll('.opt-card').forEach(function(c){c.classList.remove('sel');}); el.classList.add('sel'); }
+function pickRow(sid,oid,el){ custSel[sid]=oid; el.closest('.opt-list').querySelectorAll('.opt-row').forEach(function(c){c.classList.remove('sel');}); el.classList.add('sel'); }
+function custNext(){
+  var steps = getSteps(custProduct.type);
+  if(steps[custStep].type!=='review' && !custSel[steps[custStep].id]){ toast('Please make a selection'); return; }
+  if(custStep===steps.length-1){ addToCart(); return; }
+  custStep++; renderCust();
+}
+function custPrev(){ if(custStep>0){custStep--; renderCust();} }
+
+// ── CART ────────────────────────────────────────────────────────────────────
+function addToCart(){
+  cart.push({ id:Date.now(), pid:custProduct.id, name:custProduct.name, price:custProduct.price, img:custProduct.img, sel:Object.assign({},custSel) });
+  localStorage.setItem('ottobelli_cart',JSON.stringify(cart));
+  updateCartBadge(); closeCust(); openCart(); renderCart(); toast('Added to cart');
+}
+function removeFromCart(id){ cart=cart.filter(function(i){return i.id!==id;}); localStorage.setItem('ottobelli_cart',JSON.stringify(cart)); updateCartBadge(); renderCart(); }
+function updateCartBadge(){ document.getElementById('cart-count').textContent=cart.length; }
+function renderCart(){
+  var total = cart.reduce(function(s,i){return s+i.price;},0);
+  document.getElementById('cart-total').textContent='$'+total.toLocaleString()+'.00';
+  document.getElementById('cart-empty').style.display=cart.length?'none':'block';
+  document.getElementById('cart-items').innerHTML=cart.map(function(item){
+    var sel = Object.values(item.sel).map(function(v){return v.replace(/_/g,' ');}).join(' · ');
+    return '<div class="cart-item"><img src="'+item.img+'" alt="'+item.name+'">'
+      +'<div class="cart-item-info"><div class="cart-item-name">'+item.name+'</div>'
+      +'<div class="cart-item-custom">'+sel+'</div>'
+      +'<div class="cart-item-price">$'+item.price.toLocaleString()+'</div></div>'
+      +'<button class="cart-remove" onclick="removeFromCart('+item.id+')">✕</button></div>';
+  }).join('');
+}
+function openCart(){ renderCart(); document.getElementById('cart-overlay').classList.add('open'); document.getElementById('cart-drawer').classList.add('open'); }
+function closeCart(){ document.getElementById('cart-overlay').classList.remove('open'); document.getElementById('cart-drawer').classList.remove('open'); }
+function triggerCheckout(){
+  if(!currentUser){
+    closeCart();
+    authCb=function(){ closeAuth(); openCart(); toast('Signed in — complete your order'); };
+    document.getElementById('auth-context').textContent='Sign in to save your measurements and complete your order';
+    document.getElementById('auth-overlay').classList.add('open');
+  } else { toast('Proceeding to checkout…'); }
+}
+updateCartBadge();
+
+// ── AUTH ────────────────────────────────────────────────────────────────────
+function switchAuthTab(m){
+  authMode=m;
+  document.getElementById('t-signin').classList.toggle('active',m==='signin');
+  document.getElementById('t-signup').classList.toggle('active',m==='signup');
+  document.getElementById('form-signin').style.display=m==='signin'?'block':'none';
+  document.getElementById('form-signup').style.display=m==='signup'?'block':'none';
+  document.getElementById('auth-msg').innerHTML='';
+}
+function showAuthMsg(msg,t){ document.getElementById('auth-msg').innerHTML='<div class="auth-msg '+t+'">'+msg+'</div>'; }
+function doSignIn(){
+  var e=document.getElementById('si-email').value.trim(), p=document.getElementById('si-pass').value;
+  if(!e||!p){ showAuthMsg('Please fill in all fields.','err'); return; }
+  var u=mockUsers[e];
+  if(!u||u.password!==p){ showAuthMsg('Invalid email or password.','err'); return; }
+  currentUser={email:e,name:u.name,measurements:u.measurements||{}};
+  onSignedIn();
+}
+function doSignUp(){
+  var n=document.getElementById('su-name').value.trim(), e=document.getElementById('su-email').value.trim(), p=document.getElementById('su-pass').value;
+  if(!n||!e||!p){ showAuthMsg('Please fill in all fields.','err'); return; }
+  if(p.length<6){ showAuthMsg('Password must be at least 6 characters.','err'); return; }
+  if(mockUsers[e]){ showAuthMsg('An account with this email already exists.','err'); return; }
+  mockUsers[e]={name:n,password:p,measurements:{}};
+  localStorage.setItem('ottobelli_users',JSON.stringify(mockUsers));
+  currentUser={email:e,name:n,measurements:{}};
+  onSignedIn();
+}
+function onSignedIn(){
+  document.getElementById('nav-account-label').textContent=currentUser.name.split(' ')[0];
+  closeAuth(); toast('Welcome, '+currentUser.name.split(' ')[0]);
+  if(authCb){ authCb(); authCb=null; }
+}
+function closeAuth(){ document.getElementById('auth-overlay').classList.remove('open'); }
+function showAccount(){
+  if(!currentUser){ authCb=function(){ closeAuth(); showAccount(); }; document.getElementById('auth-overlay').classList.add('open'); return; }
+  showPage('account');
+  document.getElementById('acct-welcome').textContent='Welcome back, '+currentUser.name;
+  document.getElementById('acct-avatar').textContent=currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('acct-name').textContent=currentUser.name;
+  document.getElementById('acct-email-display').textContent=currentUser.email;
+  document.getElementById('p-name').value=currentUser.name||'';
+  document.getElementById('p-email').value=currentUser.email||'';
+  loadMeasUI();
+}
+function doSignOut(){ currentUser=null; document.getElementById('nav-account-label').textContent='Account'; showPage('home'); toast('Signed out'); }
+
+// ── ACCOUNT TABS ────────────────────────────────────────────────────────────
+function switchAcctTab(tab, el){
+  document.querySelectorAll('.acct-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.acct-nav-link').forEach(function(n){n.classList.remove('active');});
+  document.getElementById('atab-'+tab).classList.add('active');
+  if(el) el.classList.add('active');
+}
+
+// ── MEASUREMENTS ────────────────────────────────────────────────────────────
+var MFIELDS=['chest','waist','hips','shoulders','sleeve','neck','inseam','outseam','thigh','knee','calf','ankle','jacket-length','back-length','bicep','wrist','height','weight','posture','notes'];
+function updateMeasProgress(){
+  var n=MFIELDS.filter(function(f){var e=document.getElementById('m-'+f);return e&&e.value.trim();}).length;
+  var p=Math.round(n/MFIELDS.length*100);
+  document.getElementById('meas-fill').style.width=p+'%';
+  document.getElementById('meas-pct').textContent=p+'%';
+}
+function loadMeasUI(){
+  var d=currentUser.measurements||{};
+  MFIELDS.forEach(function(f){var e=document.getElementById('m-'+f);if(e&&d[f]!==undefined)e.value=d[f];});
+  if(currentUser.measSaved) document.getElementById('save-note').textContent='Last saved '+new Date(currentUser.measSaved).toLocaleDateString();
+  updateMeasProgress();
+}
+function saveMeasurements(){
+  var d={};
+  MFIELDS.forEach(function(f){var e=document.getElementById('m-'+f);if(e&&e.value)d[f]=e.value;});
+  currentUser.measurements=d; currentUser.measSaved=Date.now();
+  if(mockUsers[currentUser.email]){mockUsers[currentUser.email].measurements=d;mockUsers[currentUser.email].measSaved=Date.now();localStorage.setItem('ottobelli_users',JSON.stringify(mockUsers));}
+  document.getElementById('save-note').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' ✓';
+  document.getElementById('meas-saved-msg').innerHTML='<div style="padding:10px 14px;background:#faf6ee;border:1px solid #e0c97a;color:var(--gold);font-size:0.78em;margin-bottom:16px;">Measurements saved successfully.</div>';
+  setTimeout(function(){document.getElementById('meas-saved-msg').innerHTML='';},3000);
+  toast('Measurements saved');
+}
+function clearMeasurements(){ MFIELDS.forEach(function(f){var e=document.getElementById('m-'+f);if(e)e.value='';}); updateMeasProgress(); document.getElementById('save-note').textContent=''; }
+function saveProfile(){
+  var n=document.getElementById('p-name').value.trim();
+  if(!n){toast('Please enter your name');return;}
+  currentUser.name=n;
+  if(mockUsers[currentUser.email]){mockUsers[currentUser.email].name=n;localStorage.setItem('ottobelli_users',JSON.stringify(mockUsers));}
+  document.getElementById('acct-welcome').textContent='Welcome back, '+n;
+  document.getElementById('acct-name').textContent=n;
+  document.getElementById('acct-avatar').textContent=n.charAt(0).toUpperCase();
+  document.getElementById('nav-account-label').textContent=n.split(' ')[0];
+  toast('Profile updated');
+}
+
+// ── TOAST ────────────────────────────────────────────────────────────────────
+var tt;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2800);}
+</script>
+</body>
+</html>
