@@ -612,6 +612,12 @@ footer {
 </style>
 </head>
 <body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL  = 'https://pepazmvwwlxvjwzehjwe.supabase.co';
+var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlcGF6bXZ3d2x4dmp3emVoandlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMzgyMzcsImV4cCI6MjA4OTYxNDIzN30.4tr_VkqNLe7scIsYBQc-Qe6CS1hV4uRuY2U62SiVHeg';
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+</script>
 
 <!-- ANNOUNCEMENT -->
 <div class="announcement">Free consultations available — <strong>Request a Tailor</strong> today</div>
@@ -975,7 +981,7 @@ footer {
     </div>
     <div class="footer-col">
       <h4>Contact</h4>
-      <a>help@ottobelli.ca</a>
+      <a><span class="__cf_email__" data-cfemail="325a575e42725d46465d50575e5e5b1c5153">[email&#160;protected]</span></a>
       <a>1+(416) 970-0172</a>
       <a>12834 Fashion BLVD<br>Toronto, ON L5C 4G6</a>
       <a style="margin-top:8px;">Terms & Conditions</a>
@@ -988,7 +994,7 @@ footer {
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── DATA ──────────────────────────────────────────────────────────────────────
 var PRODUCTS = [
   { id:1, cat:'blazers', name:'SKY BLUE — SUMMER', desc:'Plain weave, lightweight summer wool', price:680, img:'https://images.squarespace-cdn.com/content/v1/67f2a8900471764492157648/f897b234-9a33-43ce-a892-98db877bd414/ChatGPT+Image+May+15%2C+2025%2C+08_37_21+PM.png', badge:'Summer \'25', type:'blazer' },
@@ -1343,7 +1349,4 @@ function saveProfile(){
 
 // ── TOAST ────────────────────────────────────────────────────────────────────
 var tt;
-function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2800);}
-</script>
-</body>
-</html>
+functio
